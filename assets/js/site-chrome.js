@@ -9,6 +9,12 @@
     document.documentElement.classList.add('he-ui-ready');
     if(document.body) document.body.classList.add('he-unified-page');
   } catch(e) {}
+  // Design tokens first, so he-unified/theme-v2 can read the --ds-* variables.
+  if(!document.getElementById('he-tokens-css')){
+    var tokCss=document.createElement('link');
+    tokCss.id='he-tokens-css'; tokCss.rel='stylesheet'; tokCss.href='/assets/css/he-tokens.css';
+    document.head.appendChild(tokCss);
+  }
   if(!document.getElementById('he-unified-css')){
     var uiCss=document.createElement('link');
     uiCss.id='he-unified-css'; uiCss.rel='stylesheet'; uiCss.href='/assets/css/he-unified.css';
@@ -22,7 +28,7 @@
   if(!document.getElementById('he-cormorant-font')){
     var cormorant=document.createElement('link');
     cormorant.id='he-cormorant-font'; cormorant.rel='stylesheet';
-    cormorant.href='https://fonts.googleapis.com/css2?family=Cormorant:wght@500;600;700&family=Jost:wght@400;500;600;700&display=swap';
+    cormorant.href='https://fonts.googleapis.com/css2?family=Cormorant:wght@500;600;700&family=Cormorant+Garamond:wght@500;600;700&family=Jost:wght@400;500;600;700&display=swap';
     document.head.appendChild(cormorant);
   }
   // Apply saved theme immediately (before header/footer render) to avoid flicker.
