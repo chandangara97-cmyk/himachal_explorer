@@ -1,0 +1,162 @@
+/* ============================================================
+   HE-TOKENS — Himachal Explorer design system (single source of truth)
+   Premium Himalayan Editorial: forest green, Himalayan gold, warm
+   ivory, soft sage. Cormorant Garamond headings, Jost body.
+
+   RULES
+   - Everything here is namespaced --ds-* / .ds-* so it cannot collide
+     with the page-level variables already in use (--gold, --he-*,
+     --hx-*, --nv-*, --iq-*, --fut-*).
+   - No global element selectors (body, h1, a...). Pages opt in by
+     using .ds-* classes, so loading this file changes nothing by
+     itself.
+   - Gold is a fill/accent on dark green. For gold TEXT on light
+     backgrounds use --ds-gold-ink (gold itself is 1.7:1 on ivory).
+   ============================================================ */
+
+:root{
+  /* Brand palette */
+  --ds-forest:#10271c;
+  --ds-forest-2:#1a3a2a;
+  --ds-gold:#F5B33B;
+  --ds-gold-light:#FFC766;
+  --ds-gold-ink:#7A4F00;      /* 6.5:1 on ivory, 6.1:1 on sage */
+  --ds-ivory:#F7F5EF;
+  --ds-sage:#E6EDE7;
+  --ds-white:#ffffff;
+
+  /* Semantic roles (light theme) */
+  --ds-bg:var(--ds-ivory);
+  --ds-surface:var(--ds-white);
+  --ds-surface-alt:var(--ds-sage);
+  --ds-text:var(--ds-forest);
+  --ds-text-soft:#4F6157;     /* 6.1:1 on ivory */
+  --ds-accent:var(--ds-gold-ink);
+  --ds-border:rgba(16,39,28,.14);
+  --ds-on-brand:var(--ds-ivory);
+  --ds-shadow:0 10px 30px rgba(16,39,28,.10);
+  --ds-focus:var(--ds-gold-ink);
+
+  /* Typography */
+  --ds-font-display:'Cormorant Garamond','Cormorant',Georgia,serif;
+  --ds-font-body:'Jost',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;
+  --ds-text-sm:.875rem;
+  --ds-text-base:1rem;
+  --ds-text-lg:1.125rem;
+  --ds-h3:clamp(1.35rem,1.1rem + 1vw,1.75rem);
+  --ds-h2:clamp(1.8rem,1.3rem + 2vw,2.6rem);
+  --ds-h1:clamp(2.4rem,1.5rem + 4vw,4.25rem);
+  --ds-leading-body:1.65;
+  --ds-leading-head:1.1;
+
+  /* Spacing (4px base) */
+  --ds-s1:.25rem; --ds-s2:.5rem;  --ds-s3:.75rem; --ds-s4:1rem;
+  --ds-s5:1.5rem; --ds-s6:2rem;   --ds-s7:3rem;   --ds-s8:4.5rem;
+  --ds-section-y:clamp(3rem,2rem + 5vw,6rem);
+  --ds-gutter:clamp(1rem,.5rem + 2.5vw,2rem);
+  --ds-container:1200px;
+
+  /* Shape + motion */
+  --ds-r-sm:8px;
+  --ds-r-md:14px;
+  --ds-r-lg:22px;
+  --ds-r-pill:999px;
+  --ds-ease:cubic-bezier(.2,.7,.2,1);
+  --ds-dur:.18s;
+}
+
+/* Dark theme — matches the data-theme="dark" switch in site-chrome.js */
+:root[data-theme="dark"]{
+  --ds-bg:var(--ds-forest);
+  --ds-surface:var(--ds-forest-2);
+  --ds-surface-alt:#16301f;
+  --ds-text:var(--ds-ivory);
+  --ds-text-soft:#C3D4C8;
+  --ds-accent:var(--ds-gold);
+  --ds-border:rgba(247,245,239,.16);
+  --ds-on-brand:var(--ds-ivory);
+  --ds-shadow:0 10px 30px rgba(0,0,0,.45);
+  --ds-focus:var(--ds-gold);
+}
+
+/* ---------- Layout ---------- */
+.ds-container{
+  width:100%; max-width:var(--ds-container);
+  margin-inline:auto; padding-inline:var(--ds-gutter);
+}
+.ds-section{ padding-block:var(--ds-section-y); }
+.ds-section--alt{ background:var(--ds-surface-alt); }
+.ds-section--brand{ background:var(--ds-forest); color:var(--ds-ivory); }
+
+/* ---------- Type (opt-in) ---------- */
+.ds-body{
+  font-family:var(--ds-font-body); font-size:var(--ds-text-base);
+  line-height:var(--ds-leading-body); color:var(--ds-text);
+}
+.ds-h1,.ds-h2,.ds-h3{
+  font-family:var(--ds-font-display); font-weight:600;
+  line-height:var(--ds-leading-head); color:inherit; margin:0 0 var(--ds-s4);
+}
+.ds-h1{ font-size:var(--ds-h1); font-weight:700; }
+.ds-h2{ font-size:var(--ds-h2); }
+.ds-h3{ font-size:var(--ds-h3); }
+.ds-prose{ max-width:68ch; }
+
+/* ---------- Buttons ---------- */
+.ds-btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:var(--ds-s2);
+  min-height:44px; padding:.65rem 1.4rem;
+  font:600 var(--ds-text-base)/1 var(--ds-font-body);
+  text-decoration:none; cursor:pointer;
+  border:2px solid transparent; border-radius:var(--ds-r-pill);
+  transition:background var(--ds-dur) var(--ds-ease),
+             color var(--ds-dur) var(--ds-ease),
+             border-color var(--ds-dur) var(--ds-ease),
+             transform var(--ds-dur) var(--ds-ease);
+}
+.ds-btn:active{ transform:translateY(1px); }
+.ds-btn--primary{ background:var(--ds-gold); color:var(--ds-forest); }
+.ds-btn--primary:hover{ background:var(--ds-gold-light); }
+.ds-btn--dark{ background:var(--ds-forest); color:var(--ds-ivory); }
+.ds-btn--dark:hover{ background:var(--ds-forest-2); }
+.ds-btn--outline{ background:transparent; color:var(--ds-text); border-color:currentColor; }
+.ds-btn--outline:hover{ background:var(--ds-sage); }
+:root[data-theme="dark"] .ds-btn--outline:hover{ background:rgba(247,245,239,.08); }
+.ds-btn--block{ width:100%; }
+
+/* ---------- Cards ---------- */
+.ds-card{
+  background:var(--ds-surface); color:var(--ds-text);
+  border:1px solid var(--ds-border); border-radius:var(--ds-r-md);
+  overflow:hidden;
+}
+.ds-card--raised{ box-shadow:var(--ds-shadow); }
+.ds-card__media{ display:block; width:100%; aspect-ratio:4/3; object-fit:cover; }
+.ds-card__body{ padding:var(--ds-s5); }
+.ds-price{ font-family:var(--ds-font-display); font-weight:700; font-size:var(--ds-h3); color:var(--ds-accent); }
+.ds-price small{ font:500 var(--ds-text-sm)/1 var(--ds-font-body); color:var(--ds-text-soft); }
+
+/* ---------- Chips + forms ---------- */
+.ds-chip{
+  display:inline-flex; align-items:center; min-height:36px; padding:.35rem .9rem;
+  font:500 var(--ds-text-sm)/1 var(--ds-font-body);
+  color:var(--ds-text); background:var(--ds-surface-alt);
+  border:1px solid var(--ds-border); border-radius:var(--ds-r-pill);
+}
+.ds-field{
+  width:100%; min-height:44px; padding:.65rem .9rem;
+  font:400 var(--ds-text-base)/1.3 var(--ds-font-body);
+  color:var(--ds-text); background:var(--ds-surface);
+  border:1px solid var(--ds-border); border-radius:var(--ds-r-sm);
+}
+.ds-field:focus{ border-color:var(--ds-focus); }
+.ds-label{ display:block; margin-bottom:var(--ds-s2); font:600 var(--ds-text-sm)/1.2 var(--ds-font-body); }
+
+/* ---------- Accessibility ---------- */
+.ds-btn:focus-visible,.ds-field:focus-visible,.ds-chip:focus-visible,.ds-card a:focus-visible{
+  outline:3px solid var(--ds-focus); outline-offset:2px;
+}
+@media (prefers-reduced-motion:reduce){
+  .ds-btn{ transition:none; }
+  .ds-btn:active{ transform:none; }
+}

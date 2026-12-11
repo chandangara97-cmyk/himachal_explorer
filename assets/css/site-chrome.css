@@ -11,26 +11,26 @@
    page that opts in via var(--he-*) respond automatically.
    ============================================================ */
 :root{
-  --he-bg:#14301f;
+  --he-bg:var(--ds-forest,#10271c);
   --he-bg-alt:#123a2b;
   --he-border:#25493a;
   --he-text:#ffffff;
   --he-text-soft:#c3d4c8;
-  --he-gold:#f5a623;
-  --he-gold-light:#ffb84d;
-  --he-green-900:#14301f;
+  --he-gold:var(--ds-gold,#F5B33B);
+  --he-gold-light:var(--ds-gold-light,#FFC766);
+  --he-green-900:var(--ds-forest,#10271c);
   --he-shadow:rgba(6,17,29,.35);
   --he-contour:rgba(255,255,255,.04);
   --he-mono:'JetBrains Mono',ui-monospace,monospace;
   --he-footer-bg:#0a1811;
   --he-footer-text:#a8c2af;
   --he-footer-text-soft:#5f8a72;
-  --nv-navy:#14301f;
+  --nv-navy:var(--ds-forest,#10271c);
   --nv-navy-deep:#0a1811;
   --nv-navy-light:#1f4a30;
   --nv-blue:#3f7a5a;
   --nv-teal:#2f8f6f;
-  --nv-gold:#f5a623;
+  --nv-gold:var(--ds-gold,#F5B33B);
   --nv-text:#152233;
   --nv-text-soft:#5b6b7a;
   --nv-bg:#ffffff;
@@ -45,8 +45,8 @@
   --he-border:#25493a;
   --he-text:#ffffff;
   --he-text-soft:#c3d4c8;
-  --he-gold:#f5a623;
-  --he-gold-light:#ffb84d;
+  --he-gold:var(--ds-gold,#F5B33B);
+  --he-gold-light:var(--ds-gold-light,#FFC766);
   --he-green-900:#f5a623;
   --he-shadow:rgba(0,0,0,.5);
   --he-contour:rgba(255,255,255,.03);
